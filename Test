@@ -1,0 +1,67 @@
+-- 基础 GUI 生成脚本
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- 创建主 GUI 容器
+local MainGui = Instance.new("ScreenGui")
+MainGui.Name = "WhiteBasicGui"
+MainGui.Parent = PlayerGui
+
+-- 主窗口（白色背景）
+local MainWindow = Instance.new("Frame")
+MainWindow.Name = "MainWindow"
+MainWindow.Size = UDim2.new(0, 300, 0, 200) -- 宽300，高200
+MainWindow.Position = UDim2.new(0.5, -150, 0.5, -100) -- 屏幕居中
+MainWindow.BackgroundColor3 = Color3.new(1, 1, 1) -- 白色背景
+MainWindow.BorderColor3 = Color3.new(0.8, 0.8, 0.8) -- 浅灰边框
+MainWindow.BorderSizePixel = 2
+MainWindow.Active = true
+MainWindow.Draggable = true -- 允许拖拽
+MainWindow.Parent = MainGui
+
+-- 窗口标题栏
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Size = UDim2.new(1, 0, 0, 30)
+TitleBar.BackgroundColor3 = Color3.new(0.95, 0.95, 0.95) -- 浅白标题栏
+TitleBar.Parent = MainWindow
+
+-- 标题文本
+local TitleText = Instance.new("TextLabel")
+TitleText.Name = "TitleText"
+TitleText.Size = UDim2.new(1, 0, 1, 0)
+TitleText.Text = "基础白色 GUI"
+TitleText.TextColor3 = Color3.new(0, 0, 0) -- 黑色文字
+TitleText.TextScaled = true
+TitleText.Parent = TitleBar
+
+-- 功能按钮
+local ActionButton = Instance.new("TextButton")
+ActionButton.Name = "ActionButton"
+ActionButton.Size = UDim2.new(0.6, 0, 0, 40)
+ActionButton.Position = UDim2.new(0.2, 0, 0.4, 0) -- 窗口内居中
+ActionButton.BackgroundColor3 = Color3.new(0.9, 0.9, 0.9) -- 浅白按钮
+ActionButton.BorderColor3 = Color3.new(0.7, 0.7, 0.7)
+ActionButton.BorderSizePixel = 1
+ActionButton.Text = "点击测试"
+ActionButton.TextColor3 = Color3.new(0, 0, 0)
+ActionButton.Parent = MainWindow
+
+-- 按钮点击事件
+ActionButton.MouseButton1Click:Connect(function()
+    print("GUI 按钮被点击！")
+    ActionButton.Text = "已点击 ✅"
+    task.wait(1)
+    ActionButton.Text = "点击测试"
+end)
+
+-- 状态文本
+local StatusText = Instance.new("TextLabel")
+StatusText.Name = "StatusText"
+StatusText.Size = UDim2.new(1, 0, 0, 20)
+StatusText.Position = UDim2.new(0, 0, 0.8, 0)
+StatusText.Text = "就绪"
+StatusText.TextColor3 = Color3.new(0.2, 0.2, 0.2) -- 深灰文字
+StatusText.TextScaled = true
+StatusText.Parent = MainWindow
