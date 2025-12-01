@@ -1,67 +1,11 @@
--- 基础 GUI 生成脚本
-local Players = game:GetService("Players")
-local Player = Players.LocalPlayer
-local PlayerGui = Player:WaitForChild("PlayerGui")
-
--- 创建主 GUI 容器
-local MainGui = Instance.new("ScreenGui")
-MainGui.Name = "WhiteBasicGui"
-MainGui.Parent = PlayerGui
-
--- 主窗口（白色背景）
-local MainWindow = Instance.new("Frame")
-MainWindow.Name = "MainWindow"
-MainWindow.Size = UDim2.new(0, 300, 0, 200) -- 宽300，高200
-MainWindow.Position = UDim2.new(0.5, -150, 0.5, -100) -- 屏幕居中
-MainWindow.BackgroundColor3 = Color3.new(1, 1, 1) -- 白色背景
-MainWindow.BorderColor3 = Color3.new(0.8, 0.8, 0.8) -- 浅灰边框
-MainWindow.BorderSizePixel = 2
-MainWindow.Active = true
-MainWindow.Draggable = true -- 允许拖拽
-MainWindow.Parent = MainGui
-
--- 窗口标题栏
-local TitleBar = Instance.new("Frame")
-TitleBar.Name = "TitleBar"
-TitleBar.Size = UDim2.new(1, 0, 0, 30)
-TitleBar.BackgroundColor3 = Color3.new(0.95, 0.95, 0.95) -- 浅白标题栏
-TitleBar.Parent = MainWindow
-
--- 标题文本
-local TitleText = Instance.new("TextLabel")
-TitleText.Name = "TitleText"
-TitleText.Size = UDim2.new(1, 0, 1, 0)
-TitleText.Text = "基础白色 GUI"
-TitleText.TextColor3 = Color3.new(0, 0, 0) -- 黑色文字
-TitleText.TextScaled = true
-TitleText.Parent = TitleBar
-
--- 功能按钮
-local ActionButton = Instance.new("TextButton")
-ActionButton.Name = "ActionButton"
-ActionButton.Size = UDim2.new(0.6, 0, 0, 40)
-ActionButton.Position = UDim2.new(0.2, 0, 0.4, 0) -- 窗口内居中
-ActionButton.BackgroundColor3 = Color3.new(0.9, 0.9, 0.9) -- 浅白按钮
-ActionButton.BorderColor3 = Color3.new(0.7, 0.7, 0.7)
-ActionButton.BorderSizePixel = 1
-ActionButton.Text = "点击测试"
-ActionButton.TextColor3 = Color3.new(0, 0, 0)
-ActionButton.Parent = MainWindow
-
--- 按钮点击事件
-ActionButton.MouseButton1Click:Connect(function()
-    print("GUI 按钮被点击！")
-    ActionButton.Text = "已点击 ✅"
-    task.wait(1)
-    ActionButton.Text = "点击测试"
-end)
-
--- 状态文本
-local StatusText = Instance.new("TextLabel")
-StatusText.Name = "StatusText"
-StatusText.Size = UDim2.new(1, 0, 0, 20)
-StatusText.Position = UDim2.new(0, 0, 0.8, 0)
-StatusText.Text = "就绪"
-StatusText.TextColor3 = Color3.new(0.2, 0.2, 0.2) -- 深灰文字
-StatusText.TextScaled = true
-StatusText.Parent = MainWindow
+- 基础属性：《Zooo2》上线第6位生存者，首位猫猫生存者，定位辅助。生命值90，常规速度15、冲刺速度31，耐力100（每秒耗10、恢复25），设定9岁。
+- 外观：头用“POP cat”猫头，看样子是一个家养短毛猫，毛发以浅灰色（近白色的浅灰） 为主，整体毛色偏淡，看起来干净又柔和，搭配它稀疏的毛发质感，戴带黑手党黑帽，粉色的猫咪肉垫，体型微小
+- 技能：
+1. 治疗药水：可对半径8米最近的队友使用。可中断，进行7秒的治疗动画，逐渐治疗队友50%血量，冷却35秒。
+2. 专属区域：放置4个黑色天线（每个黑色天线5滴血）为方形布局，形成蓝色屏障，屏障随机40-80滴血，非队友无法进入，队友在此区域内每五秒回复一滴血，进入此区域随机概率消除一个负面效果（此技能被动冷却20）蓝色屏障持续60秒，部署黑色天线中技能冷却1.5秒，完成后技能冷却120秒。
+3. 随意四方：拿出手枪射出6颗子弹，6颗子弹可以随意改变弹道，6颗子弹全命中敌人任何部位可眩晕，冷却40秒。
+4. （被动）恐慌者猫：看得更清楚和20%亮度，永久生效
+- 故事：
+KS_doogm是只9岁的小猫，总戴着顶黑手党黑帽（就神秘黑帽是本体），爸是KS_doogt。它常帮爸在深夜守仓库，仓库里总飘着奇怪的霉味。
+ 
+夜里，它总听见货架后有爪子抓挠的声音，转身却空无一人。黑帽能遮住它的半张脸，也藏住它发抖的耳朵。有次它看见阴影里闪过团灰影，像只没眼睛的猫，吓得它攥紧帽子躲进角落。后来仓库里少了些东西，爸没发现，只有KS_doogm知道，那团灰影每晚都在盯着它的黑帽。
